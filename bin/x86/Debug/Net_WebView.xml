@@ -1,0 +1,82 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+Net_WebView
+</name>
+</assembly>
+<members>
+<member name="T:Net_WebView.My.Resources.Resources">
+<summary>
+  지역화된 문자열 등을 찾기 위한 강력한 형식의 리소스 클래스입니다.
+</summary>
+</member>
+<member name="P:Net_WebView.My.Resources.Resources.ResourceManager">
+<summary>
+  이 클래스에서 사용하는 캐시된 ResourceManager 인스턴스를 반환합니다.
+</summary>
+</member>
+<member name="P:Net_WebView.My.Resources.Resources.Culture">
+<summary>
+  이 강력한 형식의 리소스 클래스를 사용하여 모든 리소스 조회에 대해 현재 스레드의 CurrentUICulture 속성을
+  재정의합니다.
+</summary>
+</member>
+<member name="M:Net_WebView.clsWebBridge.lfn_WEB_Cshap_Script2(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+ <summary>
+ 주소검색 기존방식에서 사용함
+ 웹페이지 JS가 직접 함수(lfn_WEB_Cshap_Script2)를 호출하는 방식
+ 기존 lfn_WEB_Cshap_Script2 와 파라미터 동일
+ JS: window.ocsbridge.lfn_WEB_Cshap_Script2(zonecode, address, ...)
+ WebView2에서는 ObjectForScripting 이 없어서 AddHostObjectToScript 로 대체
+ </summary>
+</member>
+<member name="T:Net_WebView.xfrmWebViewer">
+ <summary>
+ 26/05/26 준혁 프로젝트 추가
+ 
+ WebView2 기반 공용 웹브라우저 폼임
+ vb6, vb.net 프로젝트에서 실행파일 호출해서 사용함
+ 호출 예시 (VB6): Shell "Net_WebView.exe --url=""https://www.naver.com"" --mode=""address"" --returnfile=""C:\Sense\result"""
+ 호출 예시 (VB.NET): Process.Start("Net_WebView.exe", "--url=""https://www.naver.com"" --mode=""address""")
+
+ 결과 반환:
+   웹페이지에서 window.chrome.webview.postMessage(JSON) 호출 시
+   ReturnFile 경로에 result.json 저장 후 폼 종료
+ ------------------------------------------------------------------------------------------------------------------------------
+ ※ 결과 JSON 구조
+
+ 주소검색:
+   { "mode":"address", "우편번호":"12345", "도로명주소":"서울시...",
+     "지번주소":"...", "도로명영문주소":"...", "도로명코드":"...",
+     "관리번호":"...", "시도":"...", "시군구":"...", "읍면동":"...",
+     "도로명":"...", "건물명":"..." }
+
+ 예방접종:
+   { "mode":"vaccine", "변경사항":"저장",
+     "피접종자정보":"값0|값1|값2|...",
+     "백신정보":"I|값1|값2|값3|값4|값5코드|값6차수|값7일자YYYYMMDD|...|값17접종방법|값18접종부위|...|값24예진의사|..." }
+
+ ※ 백신정보 인덱스는 기존 VB6의 sVaccineInf(N) 과 동일
+ </summary>
+</member>
+<member name="M:Net_WebView.mdlConst.ModeToString(Net_WebView.mdlConst.enMode)">
+ enMod0 > 커맨드라인 문자열 변환 디버그용
+</member>
+<member name="M:Net_WebView.mdl메인.ParseArguments(System.String[])">
+ <summary>
+ 커맨드라인 인수 파싱
+   --program="0"              프로그램 enum값
+   --url="https://..."        열 URL (필수)
+   --title="제목"              창 제목 (선택, 기본: WebViewer)
+   --returnfile="C:\Sense"    결과 저장 경로 (선택)
+   --mode="address"           동작 모드 (선택: address / vaccine)
+   --width=1024               창 너비 px (선택)
+   --height=768               창 높이 px (선택)
+   --maximize                 최대화 (선택)
+   --userdata="값1|값2|..."    예방접종 피접종자 정보 (예방접종전용)
+   --vaccinedata="값1|값2|..." 예방접종 백신 정보 (예방접종전용)
+ </summary>
+</member>
+</members>
+</doc>
