@@ -103,7 +103,7 @@ Public Class xfrmWebViewer
             Return
         End If
 
-        'clsAddressData → JSON 변환 후 파일 저장
+        'clsAddressData > JSON 변환 후 파일 저장
         Dim json As String =
             "{" &
             """mode"":""address""," &
@@ -129,7 +129,7 @@ Public Class xfrmWebViewer
     End Sub
 
     '내비게이션 완료 이벤트
-    '기존 WebBrowser DocumentComplete 이벤트  > 페이지 로드 완료 시점
+    '기존 WebBrowser DocumentComplete 이벤트 > 페이지 로드 완료 시점
     Private Async Sub OnNavigationCompleted(sender As Object,
                                             e As CoreWebView2NavigationCompletedEventArgs)
         If Not e.IsSuccess Then
